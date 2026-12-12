@@ -4,10 +4,25 @@ Mobile-first web app: photograph a Sinhala or English notice board and read the 
 
 Full product rules: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
 
-## Step 1 (this commit)
+## Step 1: scaffold
 
 Project scaffold only: folders, design tokens, home screen, bottom navigation, language toggle.  
-**No database and no AI yet.** Those need a real Supabase project and an LLM key (see requirements).
+The UI is still a scaffold; database and AI features are not connected to the app yet.
+
+## Step 2: database schema and RLS
+
+The initial schema and Row Level Security policies are in
+`supabase/migrations/20261212000000_initial_schema.sql`. The migration creates the
+boards, suggestions, feedback, consents, and AI usage tables; enables RLS; limits
+public board reads to verified rows; keeps suggestions and feedback private; and
+creates a private `board-images` bucket. Public board and suggestion inserts are
+forced to `pending`; board-image writes are reserved for the server. AI usage is
+counted by device and UTC day, with a service-role-only atomic counter function.
+
+The migration has been added to the repository but has **not** been applied to your
+Supabase project. Review it and run it in the Supabase Dashboard SQL Editor before
+using database-backed features. Browser values belong in `.env` only when the
+Supabase client is connected; never put service-role or LLM keys there.
 
 ## How to run
 
