@@ -6,8 +6,7 @@ Full product rules: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md).
 
 ## Step 1: scaffold
 
-Project scaffold only: folders, design tokens, home screen, bottom navigation, language toggle.  
-The UI is still a scaffold; database and AI features are not connected to the app yet.
+Project scaffold: folders, design tokens, home screen, bottom navigation, and language toggle.
 
 ## Step 2: database schema and RLS
 
@@ -19,9 +18,23 @@ Browser writes are revoked. Edge Functions will validate and perform database wr
 photo contributions use server-created signed upload URLs. AI usage is counted by
 device and UTC day with a service-role-only atomic counter function.
 
-The migrations are applied to the configured Supabase project. Database-backed
-features are not connected in the UI yet. Browser values belong in `.env` only when
-the Supabase client is connected; never put service-role or Gemini keys there.
+The migrations are applied to the configured Supabase project. The consent-only
+`record-consent` Edge Function is deployed with JWT verification. Board-reading
+features are not connected in the UI yet. Browser values belong in `.env.local`;
+never put service-role or Gemini keys there.
+
+## Step 3: consent and information pages
+
+The app now requires first-use Terms acceptance. Acceptance is saved through the
+`record-consent` Edge Function to the private `consents` table; the browser does not
+write directly to Supabase tables. Terms and Privacy are clearly marked drafts and
+describe which planned features are not active yet. The footer links to Terms,
+Privacy, How it works, and About/Contact on every page.
+
+Set `VITE_CONTACT_EMAIL` to a public address if you want to show it. When it is
+missing or invalid, the Contact page displays “Contact coming soon”.
+
+For details and manual checks, see [docs/TESTING.md](docs/TESTING.md).
 
 ## How to run
 
@@ -39,7 +52,7 @@ Use the phone layout: narrow the browser window, or open Chrome DevTools → dev
 ```
 apelingo/
   docs/REQUIREMENTS.md     Product rules and data model
-  .env.example             Public Supabase keys (copy to .env later)
+  .env.example             Public Supabase keys (copy to .env.local)
   index.html               The HTML shell the browser loads first
   src/
     main.tsx               Starts React
@@ -51,23 +64,21 @@ apelingo/
     components/home/       Home-screen pieces
     context/               Language toggle state
     i18n/                  Tamil / English strings
-    lib/                   Helpers (device id); browser Supabase client is added with app integration
+    lib/                   Device ID and consent request helpers
+    config/                App policy versions
     types/                 Shared TypeScript types
-  supabase/                Database migrations; Edge Functions are added in later steps
+  supabase/                Database migrations and Edge Functions
 ```
 
-## How to test step 1
+## How to test the current build
 
-1. `npm run dev` and open the app on a phone-sized screen.
-2. You should see **අපේLingo**, a large red camera button, and a bottom bar.
-3. Switch **தமிழ் / English**. Labels should change. The name **අපේ** stays in Sinhala.
-4. Camera / type actions are not connected yet. They must not upload or call AI until the Edge Function is implemented.
-5. Bottom tabs: Home works; Search and History are placeholder screens.
-6. `/admin` is a locked placeholder (real admin comes in step 6).
+Follow [docs/TESTING.md](docs/TESTING.md) for Step 3 click-through and security checks.
+The photo/text reader, AI results, search, login, and real admin tools are not enabled
+yet; do not use `/admin` for real administration.
 
 ## What is needed for later steps
 
 1. The Supabase project and schema are ready; the browser is not connected yet.
 2. Before Step 4, create a Google Gemini API key and add it to Supabase Edge Function secrets yourself. Never put it in `.env` or send it in chat.
-3. Before the Contact page is finalized, provide the real contact email; none is configured in the project yet.
-4. Decide how long approved contribution photos should be kept before finalizing the Privacy Policy.
+3. Set `VITE_CONTACT_EMAIL` to a public contact address if you want it displayed. Until configured, the Contact page says “Contact coming soon”.
+4. Approved contribution photos are retained only if an admin marks them publishable; those photos remain until deletion is requested. Other photos are deleted at approval.

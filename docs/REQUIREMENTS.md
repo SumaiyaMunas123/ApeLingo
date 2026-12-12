@@ -70,14 +70,14 @@ The Supabase project and schema exist. The app is not yet connected to them. Gem
 - **Never show contributor names.**
 - Reject or flag photos that look like they contain **faces** or **number plates**. Do not retain rejected photos. Model detection can make mistakes; report flags for manual review and do not claim perfect detection.
 - Terms shown on first use, with a tick box. Store **terms version + timestamp** and ask again when the version changes.
+- Every submission Edge Function must confirm a matching consent record for the device and current terms version. Browser storage is only for remembering the prompt; it is not proof of consent.
 - Keep login optional. Anonymous use must work; optional email magic-link login keeps history.
 - Add **Delete my data** for anonymous and logged-in users. The request is private and handled in the admin queue.
 - **Row Level Security on every table.** Public can read only verified boards. Admin reads are gated by `app_metadata.role = 'admin'`. Browser writes are not allowed directly; Edge Functions perform writes. Admin Edge Functions must independently verify the caller's admin role before using service-role access.
 - Rate-limit AI calls **per device** and set a **daily cap**.
 - Every result has a **Report a problem** action; reports stay private until admin review.
 - Every page has footer links to Terms, Privacy, How it works, and Contact. Terms and Privacy are short, plain-language drafts for owner review and must describe only behavior actually implemented.
-- Contact email comes from configuration. Do not invent an address. The Contact page cannot be finalized until the owner supplies it.
-- The repository has no contact-email configuration yet. Ask the owner for the real address before implementing the Contact page.
+- Read the public contact address from `VITE_CONTACT_EMAIL`. If it is unset or invalid, display “Contact coming soon”; do not invent an address.
 
 ---
 
@@ -93,6 +93,7 @@ We keep the four core tables and add fields and private queues for matching, ali
 | `image_path` | text, nullable | Path in Storage (typed entries have no photo) |
 | `photo_mode` | text | `read_only` by default, or `contribute` after explicit opt-in |
 | `photo_consent_at` | timestamptz, nullable | When the user opted to store this contribution photo |
+| `photo_publishable` | boolean, default `false` | Admin explicitly marks a safe contribution photo publishable when approving it |
 | `text_original` | text | Text as on the board / as typed |
 | `text_language` | text | `si` or `en` (what was on the board) |
 | `meaning_ta` | text | Meaning in Tamil |
@@ -171,9 +172,10 @@ Private requests to delete a guest's device data or an account's data. Only the 
 ### Photo retention
 
 - Read-only photos are never stored by ApeLingo, but are sent to Gemini for reading.
-- Contribute photos are stored only in the private `board-images` bucket and are visible only to admins.
+- Contribute photos are stored only in the private `board-images` bucket and are visible only to admins, including photos marked publishable.
 - Delete a rejected contribution photo immediately. A scheduled server-side cleanup deletes pending photos older than 30 days.
-- Retention for approved contribution photos is not decided yet. Decide it before finalizing the Privacy Policy; do not imply an unchosen period.
+- On approval, the admin must explicitly mark a contribution photo `publishable` only after confirming it contains no faces or number plates. Keep a publishable approved photo until someone requests deletion. This flag does not make the image public: the photo bucket remains private and admin-only.
+- If an approved contribution is not marked publishable, delete its photo when approving it and keep only the text and meaning.
 
 ### Roles
 
@@ -192,7 +194,7 @@ Private requests to delete a guest's device data or an account's data. Only the 
 ## Pages and result content
 
 - **Terms and Conditions:** first-use consent checkbox; store terms version and acceptance timestamp; re-ask after a version change.
-- **Privacy Policy:** plainly explain stored photos/text, optional email, who can see data, retention, and that photos are sent to Gemini for reading. Mark as a draft until retention and contact details are confirmed.
+- **Privacy Policy:** plainly explain stored photos/text, optional email, who can see data, the retention rules above, and that photos are sent to Gemini for reading. Mark as a draft for owner review.
 - **How it works:** three simple steps and an explanation of Verified vs Not verified yet.
 - **About / Contact:** contact email is configuration-driven; never invent it.
 - **Footer:** Terms, Privacy, How it works, and Contact links on every page.
@@ -234,10 +236,10 @@ Simple, calm, **mobile-first**. Only grey, white, near-black, and one red.
 
 1. **Project scaffold + folder structure** — complete
 2. **Database schema + RLS** — applied to the Supabase project, including private reports/deletion queues and revoked direct browser writes
-3. **Terms, consent, Privacy, How it works, About/Contact, and footer** — draft legal copy for owner review; Contact requires the real configured email
+3. **Terms, consent, Privacy, How it works, About/Contact, and footer** — draft legal copy for owner review; Contact reads `VITE_CONTACT_EMAIL` or displays “Contact coming soon”
 4. **Photo/text input and Gemini Edge Function** — server-side checks, per-device limits, exact/fuzzy verified lookup, provider wrapper, read-only/contribute photo modes, signed uploads; requires the owner to set the Gemini secret
 5. **Results, search, reports, suggestions, and feedback** — real loading/empty/error states and the unverified-result warning
-6. **Admin review and retention** — protected approval/edit/reject queues, photo rejection deletion, and scheduled cleanup of pending photos older than 30 days
+6. **Admin review and retention** — protected approval/edit/reject queues; approval includes a `publishable` photo flag; delete photos not marked publishable at approval, rejected photos immediately, and pending photos older than 30 days
 7. **Optional magic-link login, history, and data deletion** — anonymous mode remains available
 8. **Design polish and complete Tamil/English UI copy**
 
