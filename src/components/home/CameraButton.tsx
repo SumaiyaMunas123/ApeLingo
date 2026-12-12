@@ -1,35 +1,43 @@
-import { useState } from "react";
 import { useLanguage } from "../../context/LanguageContext";
 import { t } from "../../i18n/strings";
 
-/**
- * The one large red action on Home.
- * Step 1: it does not open the camera. Step 4 will attach <input capture>
- * and send the file to an Edge Function.
- */
-export function CameraButton() {
+export function CameraButton({
+  disabled,
+  onFileSelected,
+}: {
+  disabled: boolean;
+  onFileSelected: (file: File) => void;
+}) {
   const { lang } = useLanguage();
   const copy = t(lang);
-  const [notice, setNotice] = useState<string | null>(null);
 
   return (
     <div className="flex flex-col items-center gap-4">
-      <button
-        type="button"
-        onClick={() => setNotice(copy.laterCamera)}
-        className="flex h-40 w-40 flex-col items-center justify-center gap-3 rounded-full bg-brand text-white shadow-sm transition-colors hover:bg-brand-hover active:bg-brand-hover"
+      <label
+        className={`flex h-40 w-40 flex-col items-center justify-center gap-3 rounded-full bg-brand text-white shadow-sm transition-colors ${
+          disabled
+            ? "cursor-not-allowed opacity-60"
+            : "cursor-pointer hover:bg-brand-hover active:bg-brand-hover"
+        }`}
       >
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          capture="environment"
+          disabled={disabled}
+          className="sr-only"
+          onChange={(event) => {
+            const file = event.currentTarget.files?.[0];
+            if (file) onFileSelected(file);
+            event.currentTarget.value = "";
+          }}
+        />
         <CameraIcon />
         <span className="max-w-[7.5rem] text-center text-sm font-semibold leading-snug">
           {copy.cameraButton}
         </span>
-      </button>
+      </label>
       <p className="text-center text-sm text-muted">{copy.cameraHint}</p>
-      {notice ? (
-        <p className="max-w-sm text-center text-sm leading-relaxed text-muted">
-          {notice}
-        </p>
-      ) : null}
     </div>
   );
 }
