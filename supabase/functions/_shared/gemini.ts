@@ -58,20 +58,22 @@ function isBoardReading(value: unknown): value is BoardReading {
 
 function outputText(payload: unknown): string {
   if (typeof payload !== "object" || payload === null) return "";
-  const outputs = (payload as Record<string, unknown>).outputs;
-  if (!Array.isArray(outputs)) return "";
+  const steps = (payload as Record<string, unknown>).steps;
+  if (!Array.isArray(steps)) return "";
 
   const textParts: string[] = [];
-  for (const output of outputs) {
-    if (typeof output !== "object" || output === null) continue;
-    const outputRecord = output as Record<string, unknown>;
-    if (outputRecord.type === "text" && typeof outputRecord.text === "string") {
-      textParts.push(outputRecord.text);
+  for (const step of steps) {
+    if (
+      typeof step !== "object" ||
+      step === null ||
+      (step as Record<string, unknown>).type !== "model_output"
+    ) {
       continue;
     }
 
-    if (!Array.isArray(outputRecord.content)) continue;
-    for (const part of outputRecord.content) {
+    const content = (step as Record<string, unknown>).content;
+    if (!Array.isArray(content)) continue;
+    for (const part of content) {
       if (
         typeof part === "object" &&
         part !== null &&
@@ -123,6 +125,7 @@ export async function readBoard(
       body: JSON.stringify({
         model: GEMINI_MODEL,
         input,
+        store: false,
         response_format: {
           type: "text",
           mime_type: "application/json",
