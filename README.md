@@ -12,17 +12,16 @@ The UI is still a scaffold; database and AI features are not connected to the ap
 ## Step 2: database schema and RLS
 
 The initial schema and Row Level Security policies are in
-`supabase/migrations/20261212000000_initial_schema.sql`. The migration creates the
+`supabase/migrations/20261212081026_initial_schema_rls_20261212.sql`. The migration creates the
 boards, suggestions, feedback, consents, and AI usage tables; enables RLS; limits
 public board reads to verified rows; keeps suggestions and feedback private; and
 creates a private `board-images` bucket. Public board and suggestion inserts are
 forced to `pending`; board-image writes are reserved for the server. AI usage is
 counted by device and UTC day, with a service-role-only atomic counter function.
 
-The migration has been added to the repository but has **not** been applied to your
-Supabase project. Review it and run it in the Supabase Dashboard SQL Editor before
-using database-backed features. Browser values belong in `.env` only when the
-Supabase client is connected; never put service-role or LLM keys there.
+This migration has been applied to the configured Supabase project. Database-backed
+features are not connected in the UI yet. Browser values belong in `.env` only when
+the Supabase client is connected; never put service-role or LLM keys there.
 
 ## How to run
 
