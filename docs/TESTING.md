@@ -3,7 +3,7 @@
 ## Before testing locally
 
 - Copy `.env.example` to `.env.local` (do not commit it).
-- Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from the Supabase project's API settings.
+- Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from the Supabase project's API Keys settings. Never use a secret or service-role key in a `VITE_` variable.
 - `VITE_CONTACT_EMAIL` is optional. Set it only to an address that is okay to show publicly.
 - Run `npm install`, then `npm run dev`.
 
@@ -14,7 +14,7 @@
 - Clear the browser's local storage key `apelingo-terms-version`, then reload `/`.
 - The app should show the Terms page first, marked **DRAFT — for owner review**. Read the text and follow the Privacy link before accepting.
 - Leave the checkbox unticked. The accept button should be disabled.
-- Tick the checkbox and accept. The app should save acceptance and continue to Home. Reloading should not ask again for Terms version `1.0`.
+- Tick the checkbox and accept. The app should save acceptance and continue to Home. Reloading should not ask again for Terms version `1.1`.
 - In browser developer tools, change `apelingo-terms-version` to an older value, then reload. The app should ask for acceptance again.
 - When changing the Terms text, update `TERMS_VERSION` in `src/config/legal.ts` and `supabase/functions/record-consent/index.ts`, then redeploy the function. Future submission functions must verify the server-side consent record; the browser's local-storage value is not proof.
 - Use the footer on Home, Search, History, Terms, Privacy, How it works, and Contact. Each link should open the matching page.
@@ -25,13 +25,43 @@
 
 ### Security checks
 
-- In Supabase, confirm a consent row was created in `public.consents` with `terms_version = '1.0'` and a server-generated `accepted_at`.
+- In Supabase, confirm a consent row was created in `public.consents` with `terms_version = '1.1'` and a server-generated `accepted_at`.
 - As `anon` and `authenticated`, confirm direct `INSERT`, `UPDATE`, and `DELETE` on `public.consents` are denied. Consent records are written only by the Edge Function.
 - Confirm every app table has RLS enabled and public users cannot read pending boards or private queues.
 - `/admin` is still only a placeholder until Step 6. Do not use it for real admin work; protected admin actions and routes are not delivered in Step 3.
 
+## Step 4 — photo/text input and AI reading
+
+### Before testing
+
+- Deploy the `create-board-upload` and `read-board` Edge Functions and apply the Step 4 migration.
+- Add `GEMINI_API_KEY` as a Supabase Edge Function secret. Never put it in `.env.local`, a `VITE_` variable, the browser bundle, or chat.
+- Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local`, then restart Vite.
+- Accept the current draft Terms version `1.1`.
+
+### What to click and what to expect
+
+- Type a real Sinhala or English public notice and choose **Read this notice**. The app should show loading, then extracted text and Tamil/English meanings, or a clear error if configuration/networking fails.
+- Read-only text and photo submissions should not create a board row or a stored photo.
+- Choose **Contribute** for typed text. The function should save a pending board; the browser must not be able to read it.
+- Choose a JPEG, PNG, or WebP photo. The browser should resize/re-encode it as JPEG (which removes EXIF metadata) and reject files it cannot prepare or compress below 3 MB.
+- A read-only photo should be sent to Gemini but not stored in `board-images`.
+- For a contribution photo, the app must require separate photo-storage consent, upload using a signed URL, and create a pending board. The photo stays private and pending photo/text stay until admin review.
+- Submit an unsafe text input and confirm the server rejects it. A face or vehicle plate detected by the model must set a safety flag; never treat model detection as a substitute for the admin's publishable-photo check.
+- Repeat a reading immediately; it should be rate-limited. Confirm the per-device cap is 10 readings per UTC day and the cooldown is 10 seconds.
+- Results are not matched against verified boards in this step. Treat every displayed AI result as unverified until Step 5 is complete.
+
+### Security checks
+
+- Confirm `board_uploads` has RLS enabled and `anon`/`authenticated` cannot read or write it.
+- Confirm public users cannot directly insert boards or upload/read `board-images` objects.
+- Confirm a pending board and its image cannot be read publicly; only verified boards are publicly readable.
+- Inspect the browser bundle/network requests: no Gemini key or service-role key may appear. Only the Supabase publishable key may be sent by the browser.
+- Confirm read-only photos do not leave a stored object, while a contributed photo uses a single-use receipt and an expiring signed upload.
+
 ## Current known limitations
 
-- Photo/text submission, AI reading, results, feedback, reports, login, and data deletion are not enabled yet.
+- This branch has the Step 4 client and Edge Function code, but AI reading is not live until the functions are deployed and `GEMINI_API_KEY` is configured. Verified lookup/results are Step 5; admin review is Step 6.
+- Feedback, reports, optional login, and data deletion are not enabled yet.
 - The Contact email is intentionally unset until the owner configures it.
-- The Privacy draft notes that retention for board text still needs an owner decision before submissions launch.
+- The Privacy draft says pending photo and extracted text are kept until admin review, and that retention for approved board text still needs an owner decision before submissions launch.

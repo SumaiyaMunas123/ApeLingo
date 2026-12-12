@@ -24,8 +24,8 @@ const terms: Record<"en" | "ta", readonly InfoSection[]> = {
     {
       heading: "Photos and respectful use",
       paragraphs: [
-        "When photo reading is enabled, a read-only photo will be sent to Google Gemini for reading and will not be stored by ApeLingo. A photo is stored in our private review bucket only if you separately choose Contribute.",
-        "Do not submit photos containing faces or vehicle number plates. Contributed photos are reviewed by an admin. Photos not marked publishable are deleted when approved; publishable photos remain private and are kept until deletion is requested.",
+        "Notice text and read-only photos are sent to Google Gemini for reading and translation. Read-only photos are not stored by ApeLingo. Google processes submitted content under its own service terms and privacy practices.",
+        "A photo is stored in our private review bucket only if you separately choose Contribute and agree to photo storage. Pending contribution photos and extracted text stay private until an admin reviews them. Rejected photos are deleted when rejected. Do not submit photos containing faces or vehicle number plates. An admin must check a photo before marking it publishable. Photos not marked publishable are deleted when approved; publishable photos remain private until deletion is requested.",
       ],
     },
     {
@@ -51,8 +51,8 @@ const terms: Record<"en" | "ta", readonly InfoSection[]> = {
     {
       heading: "புகைப்படங்கள் மற்றும் பாதுகாப்பான பயன்பாடு",
       paragraphs: [
-        "பட வாசிப்பு தொடங்கியதும், “வாசிப்பு மட்டும்” முறையில் படம் Google Gemini-க்கு வாசிப்பதற்காக அனுப்பப்படும்; අපේLingo-வில் சேமிக்கப்படாது. “பங்களிக்க” என்பதைத் தனியாகத் தேர்ந்தெடுத்தால் மட்டுமே படம் எங்கள் தனிப்பட்ட ஆய்வுக் களஞ்சியத்தில் சேமிக்கப்படும்.",
-        "முகங்கள் அல்லது வாகனப் பதிவு எண்கள் உள்ள படங்களை அனுப்ப வேண்டாம். பங்களிப்பு படங்களை நிர்வாகி பார்ப்பார். வெளியிடத்தக்கது என்று குறிக்கப்படாத படங்கள் ஒப்புதல் நேரத்தில் நீக்கப்படும்; வெளியிடத்தக்க படங்களும் தனிப்பட்டவையே, நீக்கக் கோரிக்கை வரும் வரை வைக்கப்படும்.",
+        "அறிவிப்பு உரையும் “வாசிப்பு மட்டும்” படங்களும் வாசிப்பு மற்றும் மொழிபெயர்ப்புக்காக Google Gemini-க்கு அனுப்பப்படும். வாசிப்பு மட்டும் படங்களை අපේLingo சேமிக்காது. அனுப்பப்படும் உள்ளடக்கத்தை Google தனது சேவை விதிமுறைகள் மற்றும் தனியுரிமை நடைமுறைகளின்படி செயலாக்கும்.",
+        "“பங்களிக்க” என்பதைத் தேர்ந்தெடுத்து படச் சேமிப்புக்கு ஒப்புக்கொண்டால் மட்டுமே படம் எங்கள் தனிப்பட்ட ஆய்வுக் களஞ்சியத்தில் சேமிக்கப்படும். நிலுவைப் படங்களும் பிரித்தெடுக்கப்பட்ட உரையும் நிர்வாகி ஆய்வு செய்யும் வரை தனிப்பட்டவையாக வைக்கப்படும். நிராகரிக்கப்பட்ட படங்கள் நிராகரிக்கும் போது நீக்கப்படும். முகங்கள் அல்லது வாகனப் பதிவு எண்கள் உள்ள படங்களை அனுப்ப வேண்டாம். படத்தை வெளியிடத்தக்கது எனக் குறிக்கும் முன் நிர்வாகி சரிபார்க்க வேண்டும். வெளியிடத்தக்கது எனக் குறிக்கப்படாத படங்கள் ஒப்புதல் நேரத்தில் நீக்கப்படும்; வெளியிடத்தக்க படங்களும் தனிப்பட்டவையே, நீக்கக் கோரிக்கை வரும் வரை வைக்கப்படும்.",
       ],
     },
     {

@@ -173,7 +173,7 @@ Private requests to delete a guest's device data or an account's data. Only the 
 
 - Read-only photos are never stored by ApeLingo, but are sent to Gemini for reading.
 - Contribute photos are stored only in the private `board-images` bucket and are visible only to admins, including photos marked publishable.
-- Delete a rejected contribution photo immediately. A scheduled server-side cleanup deletes pending photos older than 30 days.
+- Keep a pending contribution's photo and extracted text until an admin reviews it. Delete a rejected contribution photo immediately.
 - On approval, the admin must explicitly mark a contribution photo `publishable` only after confirming it contains no faces or number plates. Keep a publishable approved photo until someone requests deletion. This flag does not make the image public: the photo bucket remains private and admin-only.
 - If an approved contribution is not marked publishable, delete its photo when approving it and keep only the text and meaning.
 
@@ -237,9 +237,9 @@ Simple, calm, **mobile-first**. Only grey, white, near-black, and one red.
 1. **Project scaffold + folder structure** — complete
 2. **Database schema + RLS** — applied to the Supabase project, including private reports/deletion queues and revoked direct browser writes
 3. **Terms, consent, Privacy, How it works, About/Contact, and footer** — draft legal copy for owner review; Contact reads `VITE_CONTACT_EMAIL` or displays “Contact coming soon”
-4. **Photo/text input and Gemini Edge Function** — server-side checks, per-device limits, exact/fuzzy verified lookup, provider wrapper, read-only/contribute photo modes, signed uploads; requires the owner to set the Gemini secret
+4. **Photo/text input and Gemini Edge Function** — browser-side resize and EXIF removal; server-side consent, safety and rate checks; Gemini provider wrapper; read-only/contribute modes and signed uploads. Results remain unverified until Step 5 adds verified lookup; the owner must set the Gemini secret.
 5. **Results, search, reports, suggestions, and feedback** — real loading/empty/error states and the unverified-result warning
-6. **Admin review and retention** — protected approval/edit/reject queues; approval includes a `publishable` photo flag; delete photos not marked publishable at approval, rejected photos immediately, and pending photos older than 30 days
+6. **Admin review and retention** — protected approval/edit/reject queues; approval includes a `publishable` photo flag; keep pending photos and extracted text until review, delete photos not marked publishable at approval, and delete rejected photos immediately
 7. **Optional magic-link login, history, and data deletion** — anonymous mode remains available
 8. **Design polish and complete Tamil/English UI copy**
 

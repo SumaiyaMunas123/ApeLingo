@@ -13,11 +13,11 @@ export function hasAcceptedCurrentTerms(): boolean {
 
 export async function recordTermsAcceptance(): Promise<void> {
   const projectUrl = import.meta.env.VITE_SUPABASE_URL?.trim();
-  const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
+  const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim();
 
-  if (!projectUrl || !anonKey) {
+  if (!projectUrl || !publishableKey) {
     throw new Error(
-      "Consent saving is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then reload.",
+      "Consent saving is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY, then reload.",
     );
   }
 
@@ -37,8 +37,7 @@ export async function recordTermsAcceptance(): Promise<void> {
     response = await fetch(endpoint, {
       method: "POST",
       headers: {
-        apikey: anonKey,
-        Authorization: `Bearer ${anonKey}`,
+        apikey: publishableKey,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({

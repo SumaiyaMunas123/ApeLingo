@@ -2,16 +2,35 @@ import type { UiLanguage } from "../types/app";
 
 /**
  * All user-visible words live here so Tamil / English stay in sync.
- * Step 8 will expand this file. For Step 1 we only cover the shell.
+ * User-visible copy stays in one place for the English and Tamil interface.
  */
 export const strings = {
   en: {
     appNameApe: "අපේ",
     appNameRest: "Lingo",
-    tagline: "Photograph a notice board. Read it in Tamil and English.",
+    tagline: "Take a photo or type a notice. Read it in Tamil and English.",
     cameraButton: "Take photo or upload",
     cameraHint: "Sinhala or English boards in public places",
     typeInstead: "Type the text instead",
+    typeLabel: "Notice text",
+    textPlaceholder: "Type the Sinhala or English notice here",
+    chooseImage: "Choose or take a photo",
+    contributeLabel: "Share this reading privately for admin review",
+    photoConsent: "I agree to store this photo privately for admin review.",
+    readBoard: "Read this notice",
+    readingBoard: "Reading the notice…",
+    resultHeading: "AI reading — not verified yet",
+    pendingHeading: "Sent privately for admin review",
+    originalTextLabel: "Text on the notice",
+    meaningTamilLabel: "Meaning in Tamil",
+    meaningEnglishLabel: "Meaning in English",
+    flaggedPhoto:
+      "The photo may contain a face or vehicle number plate. An admin must check it before any approval.",
+    newReading: "Read another notice",
+    changePhoto: "Choose a different photo",
+    unverifiedNote:
+      "AI output is not checked against the verified board directory or by an admin yet. Do not rely on it for an important decision.",
+    uploadImageError: "Choose a JPEG, PNG, or WebP photo.",
     laterCamera:
       "Camera and upload start in Step 4, after the database and the AI function are connected.",
     laterType:
@@ -58,10 +77,29 @@ export const strings = {
   ta: {
     appNameApe: "අපේ",
     appNameRest: "Lingo",
-    tagline: "அறிவிப்புப் பலகையைப் படம் எடுக்கவும். தமிழிலும் ஆங்கிலத்திலும் பொருள்.",
+    tagline: "படம் எடுக்கவும் அல்லது அறிவிப்பைத் தட்டச்சு செய்யவும். தமிழிலும் ஆங்கிலத்திலும் பொருள்.",
     cameraButton: "படம் எடுக்க / பதிவேற்ற",
     cameraHint: "பொது இடங்களில் சிங்கள அல்லது ஆங்கிலப் பலகைகள்",
     typeInstead: "உரையைத் தட்டச்சு செய்ய",
+    typeLabel: "அறிவிப்பு உரை",
+    textPlaceholder: "சிங்கள அல்லது ஆங்கில அறிவிப்பை இங்கே தட்டச்சு செய்யவும்",
+    chooseImage: "படம் எடுக்க / தேர்ந்தெடுக்க",
+    contributeLabel: "இந்த வாசிப்பை நிர்வாகி ஆய்வுக்காகத் தனிப்பட்ட முறையில் பகிரவும்",
+    photoConsent: "இந்தப் படத்தை நிர்வாகி ஆய்வுக்காகத் தனிப்பட்ட முறையில் சேமிக்க ஒப்புக்கொள்கிறேன்.",
+    readBoard: "அறிவிப்பைப் படிக்கவும்",
+    readingBoard: "அறிவிப்பு படிக்கப்படுகிறது…",
+    resultHeading: "AI வாசிப்பு — இன்னும் உறுதிப்படுத்தப்படவில்லை",
+    pendingHeading: "நிர்வாகி ஆய்வுக்காகத் தனிப்பட்ட முறையில் அனுப்பப்பட்டது",
+    originalTextLabel: "அறிவிப்பில் உள்ள உரை",
+    meaningTamilLabel: "தமிழில் பொருள்",
+    meaningEnglishLabel: "ஆங்கிலத்தில் பொருள்",
+    flaggedPhoto:
+      "படத்தில் முகம் அல்லது வாகனப் பதிவு எண் இருக்கலாம். ஒப்புதலுக்கு முன் நிர்வாகி சரிபார்க்க வேண்டும்.",
+    newReading: "மற்றொரு அறிவிப்பைப் படிக்கவும்",
+    changePhoto: "வேறு படத்தைத் தேர்ந்தெடுக்கவும்",
+    unverifiedNote:
+      "AI பதில் உறுதிப்படுத்தப்பட்ட பலகைகள் பட்டியலுடனோ நிர்வாகியாலோ இன்னும் சரிபார்க்கப்படவில்லை. முக்கிய முடிவுகளுக்கு இதை நம்ப வேண்டாம்.",
+    uploadImageError: "JPEG, PNG அல்லது WebP படத்தைத் தேர்ந்தெடுக்கவும்.",
     laterCamera:
       "புகைப்படமும் பதிவேற்றமும் படி 4-இல் வரும் — தரவுத்தளமும் AI செயலும் இணைந்த பிறகு.",
     laterType:
