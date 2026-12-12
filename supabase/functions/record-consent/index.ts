@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 
-const TERMS_VERSION = "1.1";
+const TERMS_VERSION = "1.2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

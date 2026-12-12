@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-export const TERMS_VERSION = "1.1";
+export const TERMS_VERSION = "1.2";
 export const DAILY_AI_CAP = 10;
 export const AI_COOLDOWN_SECONDS = 10;
 

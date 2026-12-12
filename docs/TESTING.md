@@ -14,18 +14,18 @@
 - Clear the browser's local storage key `apelingo-terms-version`, then reload `/`.
 - The app should show the Terms page first, marked **DRAFT — for owner review**. Read the text and follow the Privacy link before accepting.
 - Leave the checkbox unticked. The accept button should be disabled.
-- Tick the checkbox and accept. The app should save acceptance and continue to Home. Reloading should not ask again for Terms version `1.1`.
+- Tick the checkbox and accept. The app should save acceptance and continue to Home. Reloading should not ask again for Terms version `1.2`.
 - In browser developer tools, change `apelingo-terms-version` to an older value, then reload. The app should ask for acceptance again.
-- When changing the Terms text, update `TERMS_VERSION` in `src/config/legal.ts` and `supabase/functions/record-consent/index.ts`, then redeploy the function. Future submission functions must verify the server-side consent record; the browser's local-storage value is not proof.
+- When changing the Terms text, update `TERMS_VERSION` in `src/config/legal.ts`, `supabase/functions/record-consent/index.ts`, and `supabase/functions/_shared/security.ts`; redeploy `record-consent`, `create-board-upload`, and `read-board`. Submission functions must verify the server-side consent record; the browser's local-storage value is not proof.
 - Use the footer on Home, Search, History, Terms, Privacy, How it works, and Contact. Each link should open the matching page.
-- Terms and Privacy should be marked as drafts. Privacy must describe the current inactive submission/login/deletion features and the decided photo retention rules.
+- Terms and Privacy should be marked as drafts. They must accurately describe active AI reading and private pending contributions, unavailable verified lookup/admin review/login/deletion features, and the decided photo retention rules.
 - With `VITE_CONTACT_EMAIL` missing or invalid, Contact should show **Contact coming soon**. With a real address configured in `.env.local` and Vite restarted, it should show a `mailto:` link.
 - Switch Tamil / English. Page headings, consent controls, and footer labels should change language.
 - If Supabase settings are absent or the `record-consent` function is unavailable, acceptance must fail visibly and offer a retry; the app must not silently mark Terms accepted.
 
 ### Security checks
 
-- In Supabase, confirm a consent row was created in `public.consents` with `terms_version = '1.1'` and a server-generated `accepted_at`.
+- In Supabase, confirm a consent row was created in `public.consents` with `terms_version = '1.2'` and a server-generated `accepted_at`.
 - As `anon` and `authenticated`, confirm direct `INSERT`, `UPDATE`, and `DELETE` on `public.consents` are denied. Consent records are written only by the Edge Function.
 - Confirm every app table has RLS enabled and public users cannot read pending boards or private queues.
 - `/admin` is still only a placeholder until Step 6. Do not use it for real admin work; protected admin actions and routes are not delivered in Step 3.
@@ -37,7 +37,7 @@
 - Deploy the `create-board-upload` and `read-board` Edge Functions and apply the Step 4 migration.
 - Add `GEMINI_API_KEY` as a Supabase Edge Function secret. Never put it in `.env.local`, a `VITE_` variable, the browser bundle, or chat.
 - Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in `.env.local`, then restart Vite.
-- Accept the current draft Terms version `1.1`.
+- Accept the current draft Terms version `1.2`.
 
 ### What to click and what to expect
 
@@ -61,7 +61,7 @@
 
 ## Current known limitations
 
-- This branch has the Step 4 client and Edge Function code, but AI reading is not live until the functions are deployed and `GEMINI_API_KEY` is configured. Verified lookup/results are Step 5; admin review is Step 6.
+- AI reading requires the Step 4 Edge Functions to be deployed and `GEMINI_API_KEY` configured. Verified lookup/results are Step 5; admin review is Step 6. Until admin review exists, contributions can remain private and pending.
 - Feedback, reports, optional login, and data deletion are not enabled yet.
-- The Contact email is intentionally unset until the owner configures it.
-- The Privacy draft says pending photo and extracted text are kept until admin review, and that retention for approved board text still needs an owner decision before submissions launch.
+- The checked-in template leaves the Contact email blank. Configure it locally only if it is intended to be public.
+- The Privacy draft says pending photo and extracted text are kept until admin review; approved board-text retention still needs an owner decision before contributions can be approved.

@@ -31,10 +31,8 @@ export const strings = {
     unverifiedNote:
       "AI output is not checked against the verified board directory or by an admin yet. Do not rely on it for an important decision.",
     uploadImageError: "Choose a JPEG, PNG, or WebP photo.",
-    laterCamera:
-      "Camera and upload start in Step 4, after the database and the AI function are connected.",
-    laterType:
-      "Typing a board starts in Step 5, once we can look up verified meanings.",
+    laterCamera: "Use a photo or type a notice, then choose Read this notice.",
+    laterType: "Typed notice reading is available; verified lookup is still being built.",
     navHome: "Home",
     navSearch: "Search",
     navHistory: "History",
@@ -52,20 +50,21 @@ export const strings = {
     language: "Language",
     termsTitle: "Terms and Conditions",
     termsDraftNote:
-      "This draft describes the planned service. Photo and text reading are not available in this build.",
+      "DRAFT — photo and text reading are available, but AI results are unverified. Verified lookup and admin review are still being built.",
     privacyTitle: "Privacy Policy",
     privacyDraftNote:
-      "This draft describes planned features. Photo/text submissions, optional email login, and data deletion are not enabled in this build.",
+      "DRAFT — explains current AI processing and contribution storage. Optional email login and data deletion are not available yet.",
     draftLabel: "DRAFT — for owner review",
     consentCheckbox: "I have read and agree to these draft Terms and Conditions.",
     consentAccept: "Accept and continue",
     consentSaving: "Saving your acceptance…",
     howTitle: "How it works",
-    howIntro: "This explains the planned flow; submissions are not available yet.",
+    howIntro:
+      "AI readings are not yet matched against verified boards. Contributions stay private and pending admin review.",
     contactTitle: "About and Contact",
     aboutHeading: "About ApeLingo",
     aboutBody:
-      "ApeLingo is being built to help people understand Sinhala and English public notices in Tamil and English.",
+      "ApeLingo helps people understand Sinhala and English public notices in Tamil and English.",
     contactHeading: "Contact",
     contactComingSoon: "Contact coming soon",
     footerLabel: "Information links",
@@ -100,10 +99,8 @@ export const strings = {
     unverifiedNote:
       "AI பதில் உறுதிப்படுத்தப்பட்ட பலகைகள் பட்டியலுடனோ நிர்வாகியாலோ இன்னும் சரிபார்க்கப்படவில்லை. முக்கிய முடிவுகளுக்கு இதை நம்ப வேண்டாம்.",
     uploadImageError: "JPEG, PNG அல்லது WebP படத்தைத் தேர்ந்தெடுக்கவும்.",
-    laterCamera:
-      "புகைப்படமும் பதிவேற்றமும் படி 4-இல் வரும் — தரவுத்தளமும் AI செயலும் இணைந்த பிறகு.",
-    laterType:
-      "பலகை உரையைத் தட்டச்சு செய்வது படி 5-இல் வரும் — உறுதிப்படுத்தப்பட்ட பொருளைத் தேடிய பிறகு.",
+    laterCamera: "படம் எடுக்கவும் அல்லது உரையைத் தட்டச்சு செய்து, அறிவிப்பைப் படிக்கவும் என்பதைத் தேர்ந்தெடுக்கவும்.",
+    laterType: "உரை வாசிப்பு கிடைக்கிறது; உறுதிப்படுத்தப்பட்ட தேடல் இன்னும் உருவாக்கப்படுகிறது.",
     navHome: "முகப்பு",
     navSearch: "தேடல்",
     navHistory: "வரலாறு",
@@ -121,20 +118,21 @@ export const strings = {
     language: "மொழி",
     termsTitle: "விதிமுறைகள்",
     termsDraftNote:
-      "இது திட்டமிடப்பட்ட சேவைக்கான வரைவு. இந்தப் பதிப்பில் படம் மற்றும் உரை வாசிப்பு கிடைக்காது.",
+      "வரைவு — படம் மற்றும் உரை வாசிப்பு கிடைக்கிறது; AI பதில்கள் இன்னும் உறுதிப்படுத்தப்படவில்லை. உறுதிப்படுத்தப்பட்ட தேடலும் நிர்வாகி ஆய்வும் உருவாக்கப்பட்டு வருகின்றன.",
     privacyTitle: "தனியுரிமைக் கொள்கை",
     privacyDraftNote:
-      "இது திட்டமிடப்பட்ட வசதிகளுக்கான வரைவு. படம்/உரை சமர்ப்பிப்பு, விருப்ப மின்னஞ்சல் உள்நுழைவு, தரவு நீக்கம் ஆகியவை இந்தப் பதிப்பில் இயங்கவில்லை.",
+      "வரைவு — தற்போதைய AI செயலாக்கம் மற்றும் பங்களிப்பு சேமிப்பை விளக்குகிறது. விருப்ப மின்னஞ்சல் உள்நுழைவும் தரவு நீக்கமும் இன்னும் கிடைக்கவில்லை.",
     draftLabel: "வரைவு — உரிமையாளர் மதிப்பாய்வுக்கு",
     consentCheckbox: "இந்த வரைவு விதிமுறைகளைப் படித்து ஏற்கிறேன்.",
     consentAccept: "ஏற்று தொடரவும்",
     consentSaving: "உங்கள் ஏற்றுக்கொள்ளல் சேமிக்கப்படுகிறது…",
     howTitle: "இது எப்படி வேலை செய்கிறது",
-    howIntro: "இது திட்டமிடப்பட்ட நடைமுறை; சமர்ப்பிப்புகள் இன்னும் கிடைக்காது.",
+    howIntro:
+      "AI வாசிப்புகள் இன்னும் உறுதிப்படுத்தப்பட்ட பலகைகளுடன் ஒப்பிடப்படவில்லை. பங்களிப்புகள் நிர்வாகி ஆய்வு வரும் வரை தனிப்பட்ட நிலுவையில் இருக்கும்.",
     contactTitle: "எங்களைப் பற்றி மற்றும் தொடர்பு",
     aboutHeading: "අපේLingo பற்றி",
     aboutBody:
-      "சிங்கள மற்றும் ஆங்கிலப் பொது அறிவிப்புகளைத் தமிழிலும் ஆங்கிலத்திலும் புரிந்துகொள்ள உதவும் வகையில் අපේLingo உருவாக்கப்படுகிறது.",
+      "சிங்கள மற்றும் ஆங்கிலப் பொது அறிவிப்புகளைத் தமிழிலும் ஆங்கிலத்திலும் புரிந்துகொள்ள අපේLingo உதவுகிறது.",
     contactHeading: "தொடர்பு",
     contactComingSoon: "தொடர்பு விவரம் விரைவில்",
     footerLabel: "தகவல் இணைப்புகள்",

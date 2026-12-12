@@ -7,19 +7,19 @@ const steps: Record<"en" | "ta", readonly InfoSection[]> = {
     {
       heading: "1. Share a notice",
       paragraphs: [
-        "When reading is available, take a photo or type the Sinhala or English words. Read-only photos are not kept by ApeLingo. Choose Contribute only if you want the photo stored privately for review.",
+        "Take a photo or type Sinhala or English notice text. Read-only photos are not stored by ApeLingo. Choose Contribute only if you want the reading saved privately for admin review; a contribution photo also needs separate storage consent.",
       ],
     },
     {
       heading: "2. Read the meaning",
       paragraphs: [
-        "A server checks the request and searches entries already approved by an admin. If none match, AI can draft a Tamil and English meaning.",
+        "The server checks the request and sends the notice to Google Gemini, which returns the text and Tamil and English meanings. This step does not yet look up verified boards.",
       ],
     },
     {
       heading: "3. Check the badge",
       paragraphs: [
-        "Verified means an admin reviewed and approved the entry. Not verified yet means it is an AI reading that has not been checked by a person. AI readings can be wrong.",
+        "AI results are marked Not verified yet because neither verified-board lookup nor admin review is available yet. AI readings can be wrong. Contributions stay private and pending until the admin review feature is built.",
       ],
     },
   ],
@@ -27,19 +27,19 @@ const steps: Record<"en" | "ta", readonly InfoSection[]> = {
     {
       heading: "1. அறிவிப்பைப் பகிருங்கள்",
       paragraphs: [
-        "வாசிப்பு வசதி கிடைக்கும் போது, படமெடுக்கவும் அல்லது சிங்கள/ஆங்கில உரையைத் தட்டச்சு செய்யவும். “வாசிப்பு மட்டும்” படங்களை අපේLingo சேமிக்காது. ஆய்வுக்காகப் படம் தனிப்பட்ட முறையில் சேமிக்க வேண்டுமெனில் மட்டுமே “பங்களிக்க” என்பதைத் தேர்ந்தெடுக்கவும்.",
+        "படமெடுக்கவும் அல்லது சிங்கள/ஆங்கில அறிவிப்பு உரையைத் தட்டச்சு செய்யவும். “வாசிப்பு மட்டும்” படங்களை අපේLingo சேமிக்காது. வாசிப்பை நிர்வாகி ஆய்வுக்காகத் தனிப்பட்ட முறையில் சேமிக்க விரும்பினால் “பங்களிக்க” என்பதைத் தேர்ந்தெடுக்கவும்; பங்களிப்பு படத்தைச் சேமிக்க தனி ஒப்புதலும் தேவை.",
       ],
     },
     {
       heading: "2. பொருளைப் படியுங்கள்",
       paragraphs: [
-        "சேவையகம் கோரிக்கையைச் சரிபார்த்து, நிர்வாகி ஏற்கனவே அங்கீகரித்த பதிவுகளைத் தேடும். பொருத்தம் இல்லாவிட்டால், AI தமிழ் மற்றும் ஆங்கிலப் பொருளை வரைவு செய்யலாம்.",
+        "சேவையகம் கோரிக்கையைச் சரிபார்த்து, அறிவிப்பை Google Gemini-க்கு அனுப்பும். அது உரையையும் தமிழ் மற்றும் ஆங்கிலப் பொருளையும் வழங்கும். இந்தப் படியில் உறுதிப்படுத்தப்பட்ட பலகைகள் தேடப்படுவதில்லை.",
       ],
     },
     {
       heading: "3. குறியீட்டைச் சரிபாருங்கள்",
       paragraphs: [
-        "“உறுதிப்படுத்தப்பட்டது” என்றால் நிர்வாகி பதிவைச் சரிபார்த்து அங்கீகரித்துள்ளார். “இன்னும் உறுதிப்படுத்தப்படவில்லை” என்றால் அது மனிதர் சரிபார்க்காத AI வாசிப்பு. AI வாசிப்பு தவறாக இருக்கலாம்.",
+        "உறுதிப்படுத்தப்பட்ட தேடலும் நிர்வாகி ஆய்வும் இன்னும் கிடைக்காததால் AI பதில்கள் “இன்னும் உறுதிப்படுத்தப்படவில்லை” எனக் குறிக்கப்படும். AI வாசிப்பு தவறாக இருக்கலாம். நிர்வாகி ஆய்வு வசதி உருவாகும் வரை பங்களிப்புகள் தனிப்பட்ட நிலுவையில் இருக்கும்.",
       ],
     },
   ],

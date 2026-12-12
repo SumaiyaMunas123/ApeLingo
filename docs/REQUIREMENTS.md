@@ -38,12 +38,12 @@ If we already approved that board, we show a **Verified** answer. If not, an AI 
 ### Accounts you must create (I cannot invent these)
 
 1. **Supabase project** (created and connected for database migrations).
-   The browser integration still needs the project's **anon / publishable** key, which is safe for the browser when RLS is enabled.
+   The browser needs the project's **publishable** key in `VITE_SUPABASE_PUBLISHABLE_KEY` in local `.env.local`; it is safe for browser use when RLS is enabled.
    The **service role** key must never go in front-end code.
 
 2. **Google Gemini API** with image input. You create the API key and add it to Supabase Edge Function secrets yourself. Never paste the key into chat or put it in a `VITE_` variable. The provider wrapper must keep provider-specific request/response code in one small file; a future provider switch should require changing configuration and that wrapper only.
 
-The Supabase project and schema exist. The app is not yet connected to them. Gemini calls cannot be tested until the key is configured in Supabase secrets.
+The Supabase project, schema, client, and Step 4 Edge Functions exist. To run AI requests, configure the browser publishable key locally and `GEMINI_API_KEY` in Supabase Edge Function secrets, then complete the manual checks in `docs/TESTING.md`.
 
 ---
 
