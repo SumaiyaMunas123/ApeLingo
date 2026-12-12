@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/*
+  Design tokens for v1.
+  We keep one red + greys. Tailwind classes like bg-canvas map to these.
+*/
+@theme {
+  --color-canvas: #f4f4f5;
+  --color-surface: #ffffff;
+  --color-line: #e4e4e7;
+  --color-ink: #18181b;
+  --color-muted: #71717a;
+  --color-brand: #c62828;
+  --color-brand-hover: #a31f1f;
+
+  --font-sans: Inter, "Noto Sans Tamil", "Noto Sans Sinhala", system-ui, sans-serif;
+  --font-tamil: "Noto Sans Tamil", Inter, sans-serif;
+  --font-sinhala: "Noto Sans Sinhala", Inter, sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tamil copy should use the Tamil face so glyphs are not substituted poorly. */
+:lang(ta) {
+  font-family: var(--font-tamil);
+}
+
+:lang(si) {
+  font-family: var(--font-sinhala);
+}
